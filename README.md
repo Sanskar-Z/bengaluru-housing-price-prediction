@@ -1,5 +1,8 @@
 # Bengaluru Housing Price Prediction
 
+[![CI](https://github.com/Sanskar-Z/bengaluru-housing-price-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/Sanskar-Z/bengaluru-housing-price-prediction/actions/workflows/ci.yml)
+[![CD](https://github.com/Sanskar-Z/bengaluru-housing-price-prediction/actions/workflows/cd.yml/badge.svg)](https://github.com/Sanskar-Z/bengaluru-housing-price-prediction/actions/workflows/cd.yml)
+
 **EstateIQ — Machine Learning-Based Real Estate Price Prediction and Interactive Housing Analytics Dashboard for Bengaluru.**
 
 ## Overview
@@ -234,10 +237,73 @@ Once the backend server is running, visit:
 From the backend directory, activate the virtual environment and execute:
 
 ```bash
+ruff check .
 pytest -v
 ```
 
-The backend test suite previously reported **20 passing automated tests**.
+The backend test suite includes **25 passing automated tests** (API, validation, service, and model artifact integrity checks).
+
+## CI/CD
+
+The repository uses GitHub Actions for continuous integration and continuous deployment:
+
+- **CI (`.github/workflows/ci.yml`):** Runs on pushes and pull requests to `main` with concurrency cancellation and read-only permissions. Uses a change-detection job on pull requests so docs-only PRs report skipped checks cleanly without blocking branch protection:
+  - **Backend (`backend`):** Sets up Python 3.13, installs `backend/requirements-dev.txt`, runs `ruff check .`, and executes `pytest -v` from `backend/`.
+  - **Frontend (`frontend`):** Sets up Node.js 22, runs `npm ci`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` with `NEXT_PUBLIC_API_URL=http://localhost:8000`.
+  - **Docker (`docker`):** Builds `backend/Dockerfile` with Buildx + GitHub Actions cache, starts the container, and verifies `GET /api/v1/health` returns `healthy`.
+- **CD (`.github/workflows/cd.yml`):** Triggers on `workflow_run` after `CI` succeeds on a push to `main` (checking out the exact CI-tested commit SHA) or via `workflow_dispatch`. Deploy jobs target the **`production`** GitHub Environment:
+  - **Backend (`deploy-backend`):** Logs in to `ghcr.io` using `GITHUB_TOKEN`, builds and pushes `ghcr.io/<owner>/estateiq-backend:<sha>` and `:latest`, and triggers Render via `RENDER_DEPLOY_HOOK_URL`.
+  - **Frontend (`deploy-frontend`):** Builds the Next.js app in `frontend/` with `NEXT_PUBLIC_API_URL` from the `BACKEND_URL` repository variable and deploys prebuilt artifacts to Vercel using the Vercel CLI.
+  - **Smoke Test (`smoke-test`):** Polls `${BACKEND_URL}/api/v1/health` (waiting up to 5 minutes for free-tier Render cold starts) and sends a sample `POST /api/v1/predict` request to assert a positive numeric price.
+
+### Reproduce CI Locally
+
+**Backend (from `backend/`):**
+
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+pytest -v
+```
+
+**Frontend (from `frontend/`):**
+
+```bash
+npm ci
+npm run lint
+npx tsc --noEmit
+NEXT_PUBLIC_API_URL=http://localhost:8000 npm run build
+```
+
+*(On Windows PowerShell, set `$env:NEXT_PUBLIC_API_URL="http://localhost:8000"` before `npm run build`.)*
+
+### Run Backend with Docker
+
+Build and run the production backend container from the repository root:
+
+```bash
+docker build -t estateiq-backend ./backend
+docker run --rm -p 8000:8000 estateiq-backend
+```
+
+Verify the health endpoint at `http://127.0.0.1:8000/api/v1/health`.
+
+### Required GitHub Secrets and Variables
+
+Configure these in **GitHub Repository Settings → Secrets and variables → Actions** (or inside the **`production`** environment):
+
+| Name | Type | Purpose | Where to Find It |
+|---|---|---|---|
+| `RENDER_DEPLOY_HOOK_URL` | Secret | Triggers a Render redeploy after pushing the image | Render Dashboard → your Web Service → **Settings** → **Deploy Hook** |
+| `VERCEL_TOKEN` | Secret | Authenticates Vercel CLI deployments | Vercel Dashboard → **Account Settings** → **Tokens** → **Create** |
+| `VERCEL_ORG_ID` | Secret | Identifies your Vercel team/personal scope | `frontend/.vercel/project.json` (`orgId`) after running `vercel link`, or Vercel Team/Account Settings |
+| `VERCEL_PROJECT_ID` | Secret | Identifies the target Vercel project | Vercel Project → **Settings** → **General** → **Project ID** (or `.vercel/project.json`) |
+| `BACKEND_URL` | Variable | Public Render backend URL baked into the Next.js build and used for smoke tests | Render Dashboard → your Web Service URL (e.g., `https://estateiq-api.onrender.com`, no trailing slash) |
+
+### Production Deployment Notes
+
+- **CORS (`FRONTEND_ORIGINS`):** On Render, set the `FRONTEND_ORIGINS` environment variable on the backend service to your production Vercel URL (for example, `https://estateiq.vercel.app`, or a comma-separated list if using custom domains) so browser requests from Vercel are allowed.
+- **Vercel Root Directory:** Because the CD workflow runs Vercel CLI commands inside `frontend/` (`working-directory: frontend`), keep Vercel's dashboard **Root Directory** setting empty/`.` to avoid double-nesting paths during `vercel build`.
 
 ## Future Enhancements
 
