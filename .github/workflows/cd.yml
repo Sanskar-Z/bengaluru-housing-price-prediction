@@ -35,7 +35,7 @@ jobs:
           echo "image=ghcr.io/${OWNER}/estateiq-backend" >> "$GITHUB_OUTPUT"
 
       - name: Checkout tested commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.meta.outputs.sha }}
 
@@ -85,7 +85,7 @@ jobs:
 
     steps:
       - name: Checkout tested commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
