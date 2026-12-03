@@ -28,7 +28,7 @@ The application, called **EstateIQ**, allows users to explore housing market sta
 ## Technology Stack
 
 | Component | Technologies |
-|---|---|
+| --- | --- |
 | Machine Learning | Python, CatBoost |
 | Backend | FastAPI, Uvicorn |
 | Data Processing | Pandas, NumPy |
@@ -93,7 +93,7 @@ The model uses seven property-related features:
 ### Model Evaluation Results
 
 | Metric | Value |
-|---|---:|
+| --- | ---: |
 | R² Score | 0.8087 |
 | RMSE | 34.1782 |
 | MAE | 19.539 |
@@ -220,7 +220,7 @@ Once the backend server is running, visit:
 ### Main API Endpoints
 
 | Method | Endpoint | Description |
-|---|---|---|
+| --- | --- | --- |
 | GET | `/` | API welcome message |
 | GET | `/api/v1/health` | Check API and model health |
 | GET | `/api/v1/model-info` | Retrieve model metadata |
@@ -293,7 +293,7 @@ Verify the health endpoint at `http://127.0.0.1:8000/api/v1/health`.
 Configure these in **GitHub Repository Settings → Secrets and variables → Actions** (or inside the **`production`** environment):
 
 | Name | Type | Purpose | Where to Find It |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `RENDER_DEPLOY_HOOK_URL` | Secret | Triggers a Render redeploy after pushing the image | Render Dashboard → your Web Service → **Settings** → **Deploy Hook** |
 | `VERCEL_TOKEN` | Secret | Authenticates Vercel CLI deployments | Vercel Dashboard → **Account Settings** → **Tokens** → **Create** |
 | `VERCEL_ORG_ID` | Secret | Identifies your Vercel team/personal scope | `frontend/.vercel/project.json` (`orgId`) after running `vercel link`, or Vercel Team/Account Settings |
@@ -326,4 +326,5 @@ Configure these in **GitHub Repository Settings → Secrets and variables → Ac
 
 ## License
 
+No such license as of now exists.
 Add the project's chosen license before distributing the project.
