@@ -68,7 +68,7 @@ export default function SensitivityCurve({ data }: SensitivityCurveProps) {
                             fontSize={12}
                         />
                         <Tooltip
-                            formatter={(value: any) => [`₹${Number(value).toFixed(2)} Lakhs`, "Valuation"]}
+                            formatter={(value) => [`₹${Number(value ?? 0).toFixed(2)} Lakhs`, "Valuation"]}
                             labelFormatter={(label) => `Area: ${label} sq.ft`}
                             contentStyle={{
                                 borderRadius: "10px",

@@ -17,7 +17,6 @@ interface BudgetTierDistributionProps {
 
 export default function BudgetTierDistribution({
     data,
-    totalProperties,
 }: BudgetTierDistributionProps) {
     const chartData = data.map((item) => ({
         name: item.tier,
@@ -62,8 +61,8 @@ export default function BudgetTierDistribution({
                         </Pie>
 
                         <Tooltip
-                            formatter={(value: any, name: any, item: any) => [
-                                `${Number(value).toLocaleString("en-IN")} units (${item.payload.percentage}%)`,
+                            formatter={(value, _name, item) => [
+                                `${Number(value ?? 0).toLocaleString("en-IN")} units (${(item.payload as { percentage?: number } | undefined)?.percentage ?? 0}%)`,
                                 "Listings",
                             ]}
                             contentStyle={{

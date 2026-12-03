@@ -243,7 +243,7 @@ export default function ModelPerformancePage() {
                 </div>
 
                 <p className="mt-3 text-xs text-slate-400">
-                    MAE and RMSE are expressed in the target variable's
+                    MAE and RMSE are expressed in the target variable&apos;s
                     dataset unit, which has not yet been independently
                     confirmed.
                 </p>
@@ -618,7 +618,7 @@ export default function ModelPerformancePage() {
                     </li>
 
                     <li>
-                        MAE and RMSE use the target variable's original
+                        MAE and RMSE use the target variable&apos;s original
                         dataset unit. That unit still requires verification.
                     </li>
 
