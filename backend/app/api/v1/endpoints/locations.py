@@ -5,7 +5,6 @@ from fastapi import APIRouter, HTTPException, Query
 from app.schemas.response import LocationListResponse
 from app.services.analytics_service import get_locations
 
-
 router = APIRouter()
 
 logger = logging.getLogger(__name__)

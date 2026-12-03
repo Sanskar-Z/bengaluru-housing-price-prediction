@@ -3,7 +3,6 @@ from fastapi import APIRouter
 from app.schemas.response import HealthResponse
 from app.services.model_service import model_service
 
-
 router = APIRouter()
 
 

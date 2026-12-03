@@ -1,12 +1,12 @@
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
-    prediction,
+    batch_prediction,
     health,
-    model_info,
-    summary,
     locations,
-    batch_prediction
+    model_info,
+    prediction,
+    summary,
 )
 
 api_router = APIRouter()

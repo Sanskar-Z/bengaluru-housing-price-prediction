@@ -4,7 +4,6 @@ from app.schemas.prediction import BatchPredictionInput
 from app.schemas.response import BatchPredictionResponse
 from app.services.model_service import model_service
 
-
 router = APIRouter()
 
 

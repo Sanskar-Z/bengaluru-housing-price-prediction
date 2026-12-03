@@ -1,10 +1,10 @@
-from app.services.model_service import model_service
 from app.schemas.prediction import (
     PredictionInput,
-    SensitivityRequest,
     SensitivityPoint,
+    SensitivityRequest,
     SensitivityResponse,
 )
+from app.services.model_service import model_service
 
 
 def predict_house_price(input_data: PredictionInput) -> float:

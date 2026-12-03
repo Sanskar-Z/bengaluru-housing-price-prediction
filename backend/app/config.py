@@ -2,7 +2,6 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 
 
@@ -16,6 +15,8 @@ class Settings(BaseSettings):
     DATASET_PATH: Path = BACKEND_DIR / "data" / "cleaned_bengaluru_housing.csv"
 
     FRONTEND_ORIGINS: str = (
+        "http://localhost:3000,"
+        "http://127.0.0.1:3000,"
         "http://localhost:5173,"
         "http://127.0.0.1:5173"
     )

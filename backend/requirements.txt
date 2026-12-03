@@ -1,19 +1,15 @@
 # Backend Framework
-fastapi
-uvicorn[standard]
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
 
 # Machine Learning
 catboost==1.2.10
 
 # Data Processing
-pandas
-numpy
+pandas==3.1.2
+numpy==2.5.5
 
 # Configuration and Validation
-pydantic
-pydantic-settings
-python-dotenv
-
-# Testing
-pytest
-httpx
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4

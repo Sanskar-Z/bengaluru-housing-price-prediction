@@ -2,7 +2,6 @@ from fastapi import APIRouter, HTTPException
 
 from app.services.model_service import model_service
 
-
 router = APIRouter()
 
 

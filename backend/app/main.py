@@ -3,10 +3,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import settings
 from app.api.v1.router import api_router
-from app.services.model_service import model_service
+from app.config import settings
 from app.core.exceptions import register_exception_handlers
+from app.services.model_service import model_service
 
 
 @asynccontextmanager

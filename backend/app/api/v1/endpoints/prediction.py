@@ -4,7 +4,6 @@ from app.schemas.prediction import PredictionInput, SensitivityRequest, Sensitiv
 from app.schemas.response import PredictionResponse
 from app.services.prediction_service import predict_house_price, predict_sensitivity_curve
 
-
 router = APIRouter()
 
 

@@ -3,21 +3,19 @@ import logging
 from fastapi import APIRouter, HTTPException
 
 from app.schemas.response import (
+    AreaTypeAnalyticsResponse,
+    BHKAnalyticsResponse,
+    BudgetTierResponse,
     DatasetSummaryResponse,
     LocationAnalyticsResponse,
-    BHKAnalyticsResponse,
-    AreaTypeAnalyticsResponse,
-    BudgetTierResponse
 )
-
 from app.services.analytics_service import (
+    get_area_type_analytics,
+    get_bhk_analytics,
+    get_budget_tier_analytics,
     get_dataset_summary,
     get_location_analytics,
-    get_bhk_analytics,
-    get_area_type_analytics,
-    get_budget_tier_analytics
 )
-
 
 router = APIRouter()
 
