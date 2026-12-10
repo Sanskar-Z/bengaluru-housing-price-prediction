@@ -1,6 +1,6 @@
 # Backend Framework
-fastapi==0.165.0
-uvicorn[standard]==0.55.0
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
 
 # Machine Learning
 catboost==1.2.10
